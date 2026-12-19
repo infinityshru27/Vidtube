@@ -187,6 +187,60 @@ h1 { margin: 9px 0 7px; font: 600 32px/1.15 "Space Grotesk", sans-serif; letter-
 .notice-panel h2 { margin: 8px 0; font: 600 18px "Space Grotesk", sans-serif; }
 .notice-panel p { margin: 0 0 13px; max-width: 620px; color: var(--muted); font-size: 12px; line-height: 1.65; }
 .inline-link { font-size: 11px; }
+.muted-copy { color: var(--muted); font-size: 12px; }
+.video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 27px 19px; padding-top: 21px; }
+.video-card { min-width: 0; }
+.video-card-thumb { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px; background: var(--surface-soft); color: var(--muted); font: 10px "DM Mono", monospace; }
+.video-card-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .2s ease; }
+.video-card-thumb:hover img { transform: scale(1.03); }
+.video-card-thumb small { position: absolute; right: 7px; bottom: 7px; padding: 3px 5px; border-radius: 3px; color: #fff; background: rgb(0 0 0 / 78%); font-size: 10px; }
+.video-card-info { display: flex; gap: 10px; padding-top: 11px; }
+.video-card-avatar { flex: 0 0 auto; }
+.video-card-copy { display: grid; gap: 4px; min-width: 0; }
+.video-card-title { display: -webkit-box; overflow: hidden; color: var(--text); font: 600 14px/1.35 "Space Grotesk", sans-serif; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.video-card-owner, .video-card-meta { color: var(--muted); font-size: 10px; }
+.watch-page { max-width: 980px; margin: 0 auto; }
+.video-player { display: block; width: 100%; max-height: 70vh; border-radius: 6px; background: #101413; }
+.watch-title { margin: 18px 0 13px; font: 600 24px/1.25 "Space Grotesk", sans-serif; }
+.watch-meta { display: flex; align-items: center; gap: 18px; color: var(--muted); font-size: 11px; }
+.channel-inline { display: flex; align-items: center; gap: 9px; margin-right: auto; color: var(--text); }
+.channel-inline > span { display: grid; gap: 3px; }
+.channel-inline strong { font-size: 11px; }
+.channel-inline small { color: var(--muted); font-size: 9px; }
+.watch-description { margin: 18px 0; padding: 15px; border-radius: 5px; background: var(--surface-soft); color: var(--text); font-size: 12px; line-height: 1.7; white-space: pre-wrap; }
+.playlist-add-row { display: flex; align-items: end; gap: 10px; margin-top: 20px; }
+.playlist-add-row label { display: grid; gap: 6px; color: var(--muted); font-size: 11px; }
+.playlist-add-row select { min-width: 220px; }
+.upload-panel { max-width: 780px; padding: 22px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+.form-stack textarea, .playlist-add-row select { width: 100%; padding: 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--canvas); color: var(--text); font: inherit; font-size: 12px; resize: vertical; }
+.studio-videos { margin-top: 35px; }
+.studio-videos > .section-heading { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.manage-video { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.manage-video-thumb { display: grid; place-items: center; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 4px; background: var(--surface-soft); color: var(--muted); font: 10px "DM Mono", monospace; }
+.manage-video-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.manage-video-fields { display: grid; gap: 10px; }
+.manage-video-fields label { display: grid; gap: 5px; color: var(--muted); font-size: 10px; }
+.manage-video-fields input, .manage-video-fields textarea { width: 100%; padding: 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--text); font: inherit; font-size: 12px; }
+.manage-video-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.manage-video-actions .video-card-meta { margin-right: auto; }
+.danger-button { border-color: #efc3b9; background: var(--surface); color: #a6412b; }
+.public-channel { margin-bottom: 28px; overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+.public-channel .profile-identity { padding-bottom: 14px; }
+.playlist-create { grid-template-columns: minmax(150px, 1fr) minmax(180px, 2fr) auto; align-items: end; gap: 13px; margin: 0 0 26px; padding: 18px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+.playlist-list { display: grid; gap: 20px; }
+.playlist-panel { padding: 17px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+.playlist-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 15px; }
+.playlist-heading h2 { margin: 0 0 5px; font: 600 17px "Space Grotesk", sans-serif; }
+.playlist-heading p { color: var(--muted); font-size: 10px; }
+.channel-list { display: grid; gap: 8px; margin-bottom: 30px; }
+.channel-list-item { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 11px 13px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); }
+.channel-list-item > a { display: flex; align-items: center; gap: 10px; }
+.channel-list-item > a > span { display: grid; gap: 4px; }
+.channel-list-item strong { font-size: 11px; }
+.channel-list-item small { color: var(--muted); font-size: 10px; }
+.subscribe-control { display: grid; justify-items: end; gap: 4px; }
+.subscribe-control small { max-width: 200px; color: #a6412b; font-size: 9px; }
+.history-remove { margin-left: auto; }
 
 @media (max-width: 900px) {
   .topbar { grid-template-columns: 165px minmax(130px, 1fr) auto; gap: 16px; padding: 0 20px; }
@@ -194,6 +248,7 @@ h1 { margin: 9px 0 7px; font: 600 32px/1.15 "Space Grotesk", sans-serif; letter-
   .main-content { padding: 35px 30px 55px; }
   .empty-feed { padding-inline: 2%; gap: 35px; }
   .settings-grid { gap: 10px; }
+  .video-grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 20px 14px; }
 }
 @media (max-width: 680px) {
   .topbar { height: auto; min-height: 66px; padding: 12px 15px; grid-template-columns: 1fr auto; gap: 9px 14px; }
@@ -214,6 +269,10 @@ h1 { margin: 9px 0 7px; font: 600 32px/1.15 "Space Grotesk", sans-serif; letter-
   .settings-grid { display: block; }.settings-section { padding: 20px 4px; }.profile-banner { margin-bottom: 20px; }.cover-placeholder, .cover-image { height: 108px; }.profile-identity { padding: 0 13px; min-height: 78px; }.avatar-large { width: 50px; height: 50px; }
   .history-item { position: relative; min-height: 100px; gap: 11px; align-items: flex-start; }.history-thumb { width: 120px; }.history-title { margin-bottom: 5px; font-size: 13px; }.history-description { display: none; }.history-date { position: absolute; right: 0; bottom: 12px; font-size: 9px; }
   .notice-panel { padding: 19px 16px; gap: 13px; }.notice-symbol { width: 36px; height: 36px; }.notice-panel h2 { font-size: 16px; }
+  .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 11px; }.video-card-info { gap: 7px; }.video-card-title { font-size: 12px; }
+  .watch-title { font-size: 20px; }.watch-meta { align-items: flex-start; flex-wrap: wrap; gap: 12px; }.channel-inline { margin-right: 0; }
+  .manage-video { grid-template-columns: 105px minmax(0, 1fr); gap: 10px; }.manage-video-actions { grid-column: 1 / -1; }.manage-video-actions .video-card-meta { flex-basis: 100%; }
+  .playlist-create { grid-template-columns: 1fr; }.playlist-heading { align-items: center; }.playlist-panel { padding: 13px; }
 }
 @media (max-width: 390px) {
   .top-actions { gap: 7px; }.signout-button { font-size: 10px; }.main-content { padding-inline: 15px; }.history-thumb { width: 102px; }.history-details p { font-size: 9px; }

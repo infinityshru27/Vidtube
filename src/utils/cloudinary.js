@@ -1,8 +1,6 @@
-import { v2 as cloudinary } from "cloudinary"; // Correct import for Cloudinary v2
-import fs from "fs";
-import dotenv from "dotenv";
-
-dotenv.config(); // Load environment variables
+import { v2 as cloudinary } from "cloudinary";
+import fs from "node:fs/promises";
+import "dotenv/config";
 
 // Configure Cloudinary
 cloudinary.config({
@@ -11,31 +9,37 @@ cloudinary.config({
   api_secret: process.env.CLOUDINARY_API_SECRET,
 });
 
-const uploadOnCloudinary = async (localFilePath) => {
-  try {
-    if (!localFilePath) return null;
-    const response = await cloudinary.uploader.upload(localFilePath, {
-      resource_type: "auto",
+const uploadLargeVideo = (localFilePath, options) =>
+  new Promise((resolve, reject) => {
+    cloudinary.uploader.upload_large(localFilePath, options, (error, result) => {
+      if (error) {
+        reject(error);
+        return;
+      }
+      resolve(result);
     });
-    console.log("File uploaded to Cloudinary. File URL: " + response.url);
-    fs.unlinkSync(localFilePath); // Delete local file after upload
-    return response;
-  } catch (error) {
-    console.error("Error uploading to Cloudinary:", error);
-    fs.unlinkSync(localFilePath); // Clean up local file on error
-    return null;
+  });
+
+const uploadOnCloudinary = async (localFilePath, resourceType = "auto") => {
+  if (!localFilePath) return null;
+  try {
+    const options = {
+      resource_type: resourceType,
+    };
+    if (resourceType === "video") {
+      return await uploadLargeVideo(localFilePath, options);
+    }
+    return await cloudinary.uploader.upload(localFilePath, options);
+  } finally {
+    await fs.rm(localFilePath, { force: true });
   }
 };
 
-const deleteFromCloudinary = async (publicId) => {
-  try {
-    const result = await cloudinary.uploader.destroy(publicId);
-    console.log("Deleted from Cloudinary. Public ID:", publicId);
-    return result;
-  } catch (error) {
-    console.error("Error deleting from Cloudinary:", error);
-    return null;
-  }
+const deleteFromCloudinary = async (publicId, resourceType = "image") => {
+  if (!publicId) return null;
+  return cloudinary.uploader.destroy(publicId, {
+    resource_type: resourceType,
+  });
 };
 
 export { uploadOnCloudinary, deleteFromCloudinary };

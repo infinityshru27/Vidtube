@@ -1,6 +1,7 @@
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { ApiError } from "../utils/ApiError.js";
 import { User } from "../models/user.models.js";
+import { Subscription } from "../models/subscription.models.js";
 import {
   uploadOnCloudinary,
   deleteFromCloudinary,
@@ -350,115 +351,55 @@ const getUserChannelProfile = asyncHandler(async (req, res) => {
     throw new ApiError(400, "Username is required");
   }
 
-  const channel = await User.aggregate([
-    {
-      $match: {
-        username: username?.toLowerCase(),
-      },
-    },
-    {
-      $lookup: {
-        from: "subscriptions",
-        localField: "_id",
-        foreignField: "channel",
-        as: "subscribers",
-      },
-    },
-    {
-      $lookup: {
-        from: "subscriptions",
-        localField: "_id",
-        foreignField: "subscriber",
-        as: "subscribedTo",
-      },
-    },
-    {
-      $addFields: {
-        subscribersCount: {
-          $size: "$subscribers",
-        },
-        channelsSuscribedToCount: {
-          $size: "$subscribedTo",
-        },
-        isSuscribed: {
-          $cond: {
-            if: {
-              $in: [req.user?._id, "$subscribers.subscriber"],
-            },
-            then: true,
-            else: false,
-          },
-        },
-      },
-    },
-    {
-      //Project only the necessary data
-      $project: {
-        fullname: 1,
-        username: 1,
-        avatar: 1,
-        subscribersCount: 1,
-        channelsSuscribedToCount: 1,
-        isSuscribed: 1,
-        coverImage: 1,
-        email: 1,
-      },
-    },
-  ]);
+  const channel = await User.findOne({
+    username: username.toLowerCase(),
+  }).select("_id fullname username avatar coverImage");
+  if (!channel) throw new ApiError(404, "Channel not found");
 
-  if (!channel?.length) {
-    throw new ApiError(404, "Channel not found");
-  }
+  const [subscribersCount, channelsSubscribedToCount] = await Promise.all([
+    Subscription.countDocuments({ channel: channel._id }),
+    Subscription.countDocuments({ subscriber: channel._id }),
+  ]);
   return res
     .status(200)
-    .json(new ApiResponse(200, channel[0], "Channel profile fetched"));
+    .json(
+      new ApiResponse(
+        200,
+        { ...channel.toObject(), subscribersCount, channelsSubscribedToCount },
+        "Channel profile fetched"
+      )
+    );
 });
 
 const getWatchHistory = asyncHandler(async (req, res) => {
-  const user = await User.aggregate([
-    {
-      $match: {
-        _id: new mongoose.Types.ObjectId(req.user._id),
-      },
-    },
-    {
-      $lookup: {
-        from: "videos",
-        localField: "watchHistory",
-        foreignField: "_id",
-        as: "watchHistory",
-        pipeline: [
-          {
-            $lookup: {
-              from: "users",
-              localField: "owner",
-              foreignField: "_id",
-              as: "owner",
-              pipeline: [
-                {
-                  $project: {
-                    fullname: 1,
-                    username: 1,
-                    avatar: 1,
-                  },
-                },
-              ],
-            },
-          },
-          {
-            $addFields: {
-              owner: {
-                $first: "$owner",
-              },
-            },
-          },
-        ],
-      },
-    },
-  ]);
+  const user = await User.findById(req.user._id).populate({
+    path: "watchHistory",
+    match: { isPublished: true },
+    populate: { path: "owner", select: "fullname username avatar" },
+  });
   return res
     .status(200)
-    .json(new ApiResponse(200, user[0].watchHistory, "Watch history fetched"));
+    .json(
+      new ApiResponse(
+        200,
+        (user?.watchHistory || []).filter(Boolean),
+        "Watch history fetched"
+      )
+    );
+});
+
+const removeWatchHistoryVideo = asyncHandler(async (req, res) => {
+  await User.findByIdAndUpdate(req.user._id, {
+    $pull: { watchHistory: req.params.videoId },
+  });
+  return res.status(200).json(new ApiResponse(200, {}, "Video removed from history"));
+});
+
+const clearWatchHistory = asyncHandler(async (req, res) => {
+  await User.findByIdAndUpdate(req.user._id, {
+    $set: { watchHistory: [] },
+  });
+  return res.status(200).json(new ApiResponse(200, {}, "Watch history cleared"));
 });
 
 export {
@@ -473,4 +414,6 @@ export {
   updateUserCoverImage,
   getUserChannelProfile,
   getWatchHistory,
+  removeWatchHistoryVideo,
+  clearWatchHistory,
 };
