@@ -7,7 +7,14 @@ const errorHandler = (err, req, res, next) => {
 
   if (!(error instanceof ApiError)) {
     const statusCode =
-      error.statusCode || error instanceof mongoose.Error ? 400 : 500;
+      error.statusCode ||
+      (error instanceof mongoose.Error
+        ? 400
+        : error.name === "MulterError"
+          ? error.code === "LIMIT_FILE_SIZE"
+            ? 413
+            : 400
+          : 500);
 
     const message = err.message || "Something went wrong";
     error = new ApiError(statusCode, message, error?.errors || [], err.stack);
