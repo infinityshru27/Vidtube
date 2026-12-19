@@ -17,20 +17,25 @@ import mongooseAggregatePaginate from "mongoose-aggregate-paginate-v2";
 const videoSchema = new Schema(
   {
     videoFile: {
-      type: string, //cloudinary URL
+      type: String,
       required: true,
     },
-    thumbanail: {
-      type: string, //cloudiary url
+    thumbnail: {
+      type: String,
       required: true,
     },
+    videoPublicId: String,
+    thumbnailPublicId: String,
     title: {
-      type: string,
+      type: String,
       required: true,
+      trim: true,
+      maxlength: 120,
     },
     description: {
-      type: string,
-      required: true,
+      type: String,
+      default: "",
+      maxlength: 5000,
     },
     views: {
       type: Number,
@@ -38,7 +43,8 @@ const videoSchema = new Schema(
     },
     duration: {
       type: Number,
-      required: true,
+      default: 0,
+      min: 0,
     },
     isPublished: {
       type: Boolean,
@@ -47,10 +53,12 @@ const videoSchema = new Schema(
     owner: {
       type: Schema.Types.ObjectId,
       ref: "User",
+      required: true,
     },
   },
   { timestamps: true }
 );
 
+videoSchema.index({ isPublished: 1, createdAt: -1 });
 videoSchema.plugin(mongooseAggregatePaginate);
 export const Video = mongoose.model("Video", videoSchema);
