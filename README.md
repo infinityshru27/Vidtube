@@ -1,41 +1,191 @@
 # Vidtube
 
-Vidtube is a React and Express video-sharing application backed by MongoDB and Cloudinary.
+## 1. Project Name and Description
 
-## Configure the backend
+Vidtube is a MERN-stack video-sharing project. The current application includes an Express/Mongoose backend with user-account routes and a React/Vite frontend. Video feed, video management, search, playback, comments, likes, playlists, and subscriptions are not currently implemented as working end-to-end features.
 
-Copy `.env.sample` to `.env` and set your MongoDB connection string, token secrets, Cloudinary credentials, and:
+## 2. Features and Functionality
 
-```env
-CORS_ORIGIN=http://localhost:5173
+Implemented in the current code:
+
+- User registration with a required avatar upload, email/password login, logout, and access-token refresh routes.
+- Authenticated current-user and channel-profile routes.
+- Authenticated avatar and cover-image updates and password change routes.
+- A watch-history route and corresponding frontend page; the backend handler currently has a missing `mongoose` import and is not verified to work.
+- React navigation, light/dark theme toggle, loading/error states, and a healthcheck indicator.
+
+The frontend includes forms or navigation for some workflows, but the current backend does not expose video, comment, like, playlist, subscription, or search APIs. Those screens identify the missing backend support instead of displaying invented data.
+
+## 3. Technologies Used
+
+- Frontend: React 18, Vite 6, React Router 7, Axios, and CSS.
+- Backend: Node.js, Express 4, Mongoose 8, MongoDB, JWT, bcrypt, Multer, Cloudinary, CORS, and cookie-parser.
+- Package manifests: repository root for the backend and `frontend/` for the frontend.
+
+## 4. Application Architecture
+
+The browser app is served by Vite and calls the API through Axios. Requests use the configured API base URL, cookies, and a bearer access token when present. Express applies CORS, JSON/urlencoded parsing, static-file serving, and cookie parsing before mounting the healthcheck and user routers. Controllers use Mongoose models and shared async/error/response utilities. User images are staged with Multer and uploaded to Cloudinary.
+
+The current backend does not mount routers for the media-related models. The architecture therefore does not yet provide a complete video-sharing workflow.
+
+## 5. Project Folder Structure
+
+```text
+Vidtube/
+|-- frontend/
+|   |-- src/                 React app, API client, and styles
+|   |-- index.html
+|   |-- vite.config.js
+|   |-- package.json
+|   `-- .env.example
+|-- public/temp/             Multer temporary upload directory
+|-- src/
+|   |-- controllers/         Healthcheck and user controllers
+|   |-- db/                  Mongoose connection
+|   |-- middlewares/         Auth, error handling, and Multer
+|   |-- models/              User and intended media schemas
+|   |-- routes/              Healthcheck and user routes
+|   |-- utils/               API wrappers, async handler, Cloudinary
+|   |-- app.js               Express middleware and route mounting
+|   `-- index.js             Environment loading, DB connection, listener
+|-- .env.sample              Backend environment template
+|-- .gitignore
+|-- package.json
+`-- README.md
 ```
 
-The backend appends the `vidtube` database name to `MONGODB_URI`.
+## 6. Database Design and Integration
 
-## Start the application
+The backend connects to MongoDB with Mongoose. `src/constants.js` sets the database name to `vidtube`; `src/db/index.js` appends that name to `MONGODB_URI`.
 
-In the repository root, install dependencies and start the API:
+The User schema stores username, email, full name, avatar/cover URLs, password, refresh token, and watch-history video references. Video, Comment, Like, Playlist, Subscription, and Tweet model files indicate intended relationships, but several have schema/import/field-name errors and are not backed by mounted API routes. Do not treat those models as verified persistence functionality.
 
-```powershell
+## 7. API Documentation
+
+All routes are mounted under `/api/v1`. `JWT` means the route is protected by `verifyJWT`.
+
+| Method | Path | Auth | Notes |
+|---|---|---|---|
+| GET | `/healthcheck/` | No | Returns an application health response; does not verify MongoDB health. |
+| POST | `/users/register` | No | Multipart form; requires `fullname`, `username`, `email`, `password`, and `avatar`. |
+| POST | `/users/login` | No | Requires email and password; returns user and tokens and sets cookies. |
+| POST | `/users/refresh-token` | No | Accepts refresh token from cookie or request body. |
+| POST | `/users/logout` | JWT | Clears refresh-token state and auth cookies. |
+| POST | `/users/change-password` | JWT | Accepts `oldPassword` and `newPassword`. |
+| GET | `/users/current-user` | JWT | Returns the authenticated user. |
+| GET | `/users/c/:username` | JWT | Returns channel profile and subscription counts. |
+| PATCH | `/users/update-account` | Intended JWT | Controller exists, but route is declared without a leading slash and may not match this URL. |
+| PATCH | `/users/avatar` | JWT | Multipart field `avatar`. |
+| PATCH | `/users/cover-image` | JWT | Multipart field `coverImage`. |
+| GET | `/users/history` | JWT | Handler currently references `mongoose` without importing it. |
+
+There are no mounted endpoints for video feed/upload/detail/playback, search, comments, likes, playlists, or subscriptions.
+
+## 8. Prerequisites
+
+- Node.js and npm.
+- A reachable MongoDB deployment and database credentials.
+- A Cloudinary account and credentials for registration/avatar/cover uploads.
+- Browser access to the Vite development server and backend API.
+
+## 9. Setup and Installation Instructions
+
+From the repository root, create a local backend `.env` from `.env.sample` and fill in local configuration. In a separate terminal, create `frontend/.env` from `frontend/.env.example` if the default API URL needs to be changed. Do not commit either `.env` file.
+
+Install backend dependencies from the repository root:
+
+```sh
 npm install
+```
+
+Install frontend dependencies:
+
+```sh
+cd frontend
+npm install
+```
+
+## 10. Environment Variables Configuration
+
+Backend variables read by the application:
+
+| Variable | Purpose |
+|---|---|
+| `PORT` | Backend listener port; defaults to `8000`. |
+| `NODE_ENV` | Controls development error details and production cookie `secure` behavior. |
+| `CORS_ORIGIN` | Allowed frontend origin; use `http://localhost:5173` for local Vite development. |
+| `MONGODB_URI` | MongoDB connection URI. The application appends `/vidtube`; use the template format without a database suffix or query string. |
+| `ACCESS_TOKEN_SECRET`, `ACCESS_TOKEN_EXPIRY` | Access-token signing secret and lifetime. |
+| `REFRESH_TOKEN_SECRET`, `REFRESH_TOKEN_EXPIRY` | Refresh-token signing secret and lifetime. |
+| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Cloudinary account configuration for image uploads. |
+
+Frontend variable:
+
+| Variable | Purpose |
+|---|---|
+| `VITE_API_BASE_URL` | API base URL; defaults to `http://localhost:8000/api/v1`. |
+
+Use the placeholder-only templates [`.env.sample`](.env.sample) and [`frontend/.env.example`](frontend/.env.example). Replace placeholders locally; never place real credentials in documentation, screenshots, or source control. The `src/.env.sample` file is empty and is not used by the startup code.
+
+## 11. How to Run the Application
+
+Start the backend from the repository root:
+
+```sh
 npm start
 ```
 
-In another terminal, start the frontend:
+For backend development with automatic restarts:
 
-```powershell
-cd frontend
-npm install
+```sh
 npm run dev
 ```
 
-Open the Vite URL, normally `http://localhost:5173`.
+In a second terminal, start the frontend:
 
-## Available features
+```sh
+cd frontend
+npm run dev
+```
 
-- Account registration, login, and channel profile
-- Public video feed, search, playback, and creator channels
-- Cloudinary video uploads and video management
-- Watch history
-- Playlists
-- Channel subscriptions and a subscriptions feed
+Open the Vite URL, normally `http://localhost:5173`. The backend normally listens on port `8000`. Ensure `CORS_ORIGIN` matches the browser origin. The backend must connect to MongoDB before it starts listening; an Atlas connection failure prevents the API from starting.
+
+To create a frontend production bundle, run `npm run build` from `frontend/`.
+
+## 12. Screenshots or Demo
+
+No application screenshots or demo recording are currently included. Files under `public/temp/` are temporary upload assets and are not documented as screenshots.
+
+Capture genuine screenshots after workflows are verified: home/feed state, registration, login, channel profile, and watch history. Capture upload, playback, comments, and likes only after those features have working APIs. A useful demo should show registration, login, profile-image update, and logout, provided those flows pass against a reachable database and Cloudinary configuration.
+
+## 13. Testing and Validation
+
+- No automated test/spec files are currently present.
+- The root `npm test` script is a placeholder that exits with “no test specified”.
+- A Vite production build has passed in the development workspace; this verifies bundling only, not API or browser workflows.
+- Backend startup has failed in the reported environment because MongoDB Atlas could not be reached. Database operations and end-to-end flows are not verified.
+
+Add tests for authentication, validation, authorization, error responses, uploads, and database operations before claiming those behaviors are tested.
+
+## 14. Known Limitations
+
+- Backend routers for video, comment, like, playlist, subscription, and search features are absent; associated frontend pages are placeholders.
+- The password pre-save hook assigns `bcrypt.hash()` without awaiting the promise, so account creation/login may fail.
+- `getWatchHistory` references an unimported `mongoose`; the account-update route is declared without a leading slash.
+- Refresh-token errors are converted to HTTP 500, and error-status handling in the error middleware has a precedence issue.
+- Several media model files contain undefined or misspelled schema references and are not ready for use.
+- Registration accepts a `coverImage` Multer field, while the controller reads `cover`.
+- Multer has no configured file-size or file-type limits. Temporary uploads are under `public/temp/`, and `public` is served statically.
+- Authentication/UI behavior and database persistence have not been verified end to end.
+
+## 15. AI-Assisted Development Experience
+
+GitHub Copilot assisted with frontend scaffolding/integration and repository documentation/security preparation during this development work. Copilot assistance is not Code0 usage. The developer should review and be able to explain each change; the current automated and end-to-end test evidence is limited as described above.
+
+## 16. Code0 Development Activities
+
+No Code0 activity evidence was found in the repository documentation or local commit messages reviewed for this README. Therefore, no Code0-assisted activities are claimed here. Before submission, document three to five real activities from Code0 sessions, including the requirement, Code0 contribution, affected files, what you independently verified, and the outcome. Do not relabel GitHub Copilot work as Code0 work.
+
+## Submission Security Note
+
+The current index no longer tracks `.env` or `src/.env`, but local Git history contains commits that affected `.env`. Historical contents were not inspected. Review and sanitize the history before publishing it, and rotate any credentials that may have been real. Also review `tp.txt` and temporary upload assets locally before staging. Repository visibility and credential validity have not been verified.
