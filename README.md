@@ -192,11 +192,19 @@ Add tests for authentication, validation, authorization, error responses, upload
 
 ## 15. AI-Assisted Development Experience
 
-GitHub Copilot assisted with frontend scaffolding/integration and repository documentation/security preparation during this development work. Copilot assistance is not Code0 usage. The developer should review and be able to explain each change; the current automated and end-to-end test evidence is limited as described above.
+GitHub Copilot assisted with frontend scaffolding/integration and repository documentation/security preparation during this development work. Separately, the developer reports using the Code0 extension for debugging, code refactoring, and API creation. No Code0 session export or activity log is included in the repository, so exact prompts, file attribution, and independent verification results are not independently confirmed here. The developer should review and be able to explain each change; automated and end-to-end test evidence remains limited as described above.
 
 ## 16. Code0 Development Activities
 
-No Code0 activity evidence was found in the repository documentation or local commit messages reviewed for this README. Therefore, no Code0-assisted activities are claimed here. Before submission, document three to five real activities from Code0 sessions, including the requirement, Code0 contribution, affected files, what you independently verified, and the outcome. Do not relabel GitHub Copilot work as Code0 work.
+The following activities are reported by the developer. Confirm the specific Code0 sessions and files, and add the actual independent checks and outcomes before submission.
+
+| Activity | Code0-assisted work reported | Relevant areas to confirm | Independent verification |
+|---|---|---|---|
+| Debugging | Used Code0 to help debug application issues. | Backend startup, controllers, routes, middleware, and frontend API integration as applicable. | Not recorded in the repository. Add the specific issue, reproduction steps, test/command run, and observed result. |
+| Code refactoring | Used Code0 to help refactor code. | Identify the exact source files from the Code0 session or Git diff. | Not recorded in the repository. Explain the behavior-preserving checks performed and their results. |
+| API creation | Used Code0 to help create backend APIs. | Route and controller files for the APIs created; verify exact files against the Code0 session. | Not recorded in the repository. List the endpoints exercised, request data, expected response, and actual test result. |
+
+These are developer-reported Code0 activities, not independently evidenced by repository logs. Do not describe the verification items above as completed until you have performed and recorded them.
 
 ## Submission Security Note
 
