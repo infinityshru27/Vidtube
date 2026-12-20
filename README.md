@@ -154,21 +154,9 @@ To create a frontend production bundle, run `npm run build` from `frontend/`.
 
 ## 12. Screenshots or Demo
 
-The following screenshots are in `docs/` and show the current application UI:
+No application screenshots or demo recording are currently included. Files under `public/temp/` are temporary upload assets and are not documented as screenshots.
 
-### Watch History
-
-![Vidtube watch history](docs/image1.png)
-
-### Playlists
-
-![Vidtube playlists](docs/image3.png)
-
-### Channel
-
-![Vidtube channel page](docs/image2.png)
-
-`docs/image4.png` is not embedded because its video thumbnails expose details from a personal government certificate. Redact or replace that screenshot before publishing it. A `docs/demo.mp4` file is present but has not been reviewed frame-by-frame; inspect and redact it for the same kind of personal information before linking it publicly.
+Capture genuine screenshots after workflows are verified: home/feed state, registration, login, channel profile, and watch history. Capture upload, playback, comments, and likes only after those features have working APIs. A useful demo should show registration, login, profile-image update, and logout, provided those flows pass against a reachable database and Cloudinary configuration.
 
 ## 13. Testing and Validation
 
@@ -192,19 +180,11 @@ Add tests for authentication, validation, authorization, error responses, upload
 
 ## 15. AI-Assisted Development Experience
 
-GitHub Copilot assisted with frontend scaffolding/integration and repository documentation/security preparation during this development work. Separately, the developer reports using the Code0 extension for debugging, code refactoring, and API creation. No Code0 session export or activity log is included in the repository, so exact prompts, file attribution, and independent verification results are not independently confirmed here. The developer should review and be able to explain each change; automated and end-to-end test evidence remains limited as described above.
+GitHub Copilot assisted with frontend scaffolding/integration and repository documentation/security preparation during this development work. Copilot assistance is not Code0 usage. The developer should review and be able to explain each change; the current automated and end-to-end test evidence is limited as described above.
 
 ## 16. Code0 Development Activities
 
-The following activities are reported by the developer. Confirm the specific Code0 sessions and files, and add the actual independent checks and outcomes before submission.
-
-| Activity | Code0-assisted work reported | Relevant areas to confirm | Independent verification |
-|---|---|---|---|
-| Debugging | Used Code0 to help debug application issues. | Backend startup, controllers, routes, middleware, and frontend API integration as applicable. | Not recorded in the repository. Add the specific issue, reproduction steps, test/command run, and observed result. |
-| Code refactoring | Used Code0 to help refactor code. | Identify the exact source files from the Code0 session or Git diff. | Not recorded in the repository. Explain the behavior-preserving checks performed and their results. |
-| API creation | Used Code0 to help create backend APIs. | Route and controller files for the APIs created; verify exact files against the Code0 session. | Not recorded in the repository. List the endpoints exercised, request data, expected response, and actual test result. |
-
-These are developer-reported Code0 activities, not independently evidenced by repository logs. Do not describe the verification items above as completed until you have performed and recorded them.
+No Code0 activity evidence was found in the repository documentation or local commit messages reviewed for this README. Therefore, no Code0-assisted activities are claimed here. Before submission, document three to five real activities from Code0 sessions, including the requirement, Code0 contribution, affected files, what you independently verified, and the outcome. Do not relabel GitHub Copilot work as Code0 work.
 
 ## Submission Security Note
 
