@@ -154,9 +154,21 @@ To create a frontend production bundle, run `npm run build` from `frontend/`.
 
 ## 12. Screenshots or Demo
 
-No application screenshots or demo recording are currently included. Files under `public/temp/` are temporary upload assets and are not documented as screenshots.
+The following screenshots are in `docs/` and show the current application UI:
 
-Capture genuine screenshots after workflows are verified: home/feed state, registration, login, channel profile, and watch history. Capture upload, playback, comments, and likes only after those features have working APIs. A useful demo should show registration, login, profile-image update, and logout, provided those flows pass against a reachable database and Cloudinary configuration.
+### Watch History
+
+![Vidtube watch history](docs/History.png)
+
+### Playlists
+
+![Vidtube playlists](docs/Playlist.png)
+
+### Channel
+
+![Vidtube channel page](docs/YourChannel.png)
+
+`docs/Home.png` is not embedded because its video thumbnails expose details from a personal government certificate. Redact or replace that screenshot before publishing it. A `docs/demo.mp4` file is present but has not been reviewed frame-by-frame; inspect and redact it for the same kind of personal information before linking it publicly.
 
 ## 13. Testing and Validation
 
